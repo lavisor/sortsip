@@ -1,0 +1,54 @@
+/* Portrait-first. Wider screens get a centered, width-capped game area. */
+
+@media (min-width: 640px) {
+  .screen {
+    max-width: 720px;
+    padding-top: 32px;
+  }
+
+  .board {
+    --cols: var(--cols-wide, 6);
+    grid-template-columns: repeat(var(--cols), minmax(0, 80px));
+    gap: 36px 18px;
+  }
+
+  .menu-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu-actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Show keyboard hints only where a fine pointer (mouse/trackpad) exists. */
+@media (hover: hover) and (pointer: fine) {
+  .kbd-help {
+    display: block;
+  }
+
+  .tube-key {
+    display: block;
+  }
+
+  .tube:hover:not(.selected) {
+    transform: translateY(-4px);
+  }
+}
+
+/* Short landscape phones: tighten vertical spacing. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .board {
+    --cols: var(--cols-wide, 6);
+    gap: 16px 10px;
+    padding-top: 12px;
+  }
+
+  .board .tube {
+    max-width: 52px;
+  }
+
+  .kbd-help {
+    display: none;
+  }
+}
